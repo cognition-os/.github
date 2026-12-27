@@ -5,27 +5,58 @@ type: Initiative
 body:
   - type: markdown
     attributes:
-      value: Initiatives describe outcomes, not tasks. Attach Epics as sub-issues once created.
+      value: |
+        Initiatives describe outcomes, not tasks. Write this so a business reader understands it cold: plain words, no
+        code names, numbers where you have them. Make the title the outcome in plain words. Technical details go last.
+        Attach Epics as sub-issues once created. The standard: Moraph's writing standard for work records, section 4.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Two to four sentences. What this Initiative is and what will be different in the world when it succeeds. No technical terms.
+    validations:
+      required: true
+  - type: textarea
+    id: who-affected
+    attributes:
+      label: Who is affected
+      description: Which customers, staff or partners, how many, and what it costs them today (money, time, risk) with numbers and a time frame.
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Status at a glance
+      description: Keep this current as the work moves. Priority and dates are in the project fields.
+      value: |
+        | | |
+        |---|---|
+        | **Last updated** | YYYY-MM-DD |
+        | **What is happening now** | |
+        | **Next step** | (who does it, by when) |
+        | **Waiting on a person?** | No / Yes: who, for what, by when |
+        | **Outlook** | (will it reach its target quarter, and why or why not) |
   - type: textarea
     id: outcome
     attributes:
       label: Outcome
-      description: The change in the world we want to achieve.
+      description: The change in the world we want to achieve, written so a non-engineer could tell whether it happened.
     validations:
       required: true
   - type: textarea
     id: why-now
     attributes:
       label: Why now?
-      description: Evidence, user need or strategic reason this matters this quarter.
+      description: Evidence, customer need or strategic reason this matters this quarter, and what happens if we do nothing.
     validations:
       required: true
   - type: textarea
     id: metrics
     attributes:
       label: Success metrics
+      description: What we measure, the target, and by when.
       value: |
-        - [ ] 
+        - [ ]
     validations:
       required: true
   - type: dropdown
@@ -44,3 +75,13 @@ body:
         - Later
     validations:
       required: true
+  - type: textarea
+    id: people
+    attributes:
+      label: Who needs to be involved
+      description: Decisions needed (from whom, by when) and who should be kept informed.
+  - type: textarea
+    id: technical
+    attributes:
+      label: Technical details
+      description: For engineers; a non-technical reader can stop above this. Systems, platforms and repositories involved, constraints, links.

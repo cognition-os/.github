@@ -1,35 +1,84 @@
 name: Epic
-description: A shippable body of work; parent of Features, Tasks and Bugs
+description: A body of work that ships as one result; parent of Features, Tasks and Bugs
 title: "[Epic]: "
 type: Epic
 body:
   - type: markdown
     attributes:
-      value: After creating the Epic, attach its Features, Tasks and Bugs as sub-issues and link it to a parent Initiative.
+      value: |
+        Write this so a business reader understands it cold: plain words, no code names, numbers where you have them.
+        Make the title the result in plain words, starting with a verb (Let, Stop, Add, Make). Technical details go
+        last. After creating the Epic, attach its Features, Tasks and Bugs as sub-issues and link it to a parent
+        Initiative. The standard: Moraph's writing standard for work records, section 4.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Two to four sentences. What this body of work is and what will be different when it ships. No technical terms.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this matters
+      description: Who is affected and how many, what it costs today, what happens if we do nothing, and why now.
+      value: |
+        - **Who is affected:**
+        - **What it costs today:**
+        - **What happens if we do nothing:**
+        - **Why now:**
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Status at a glance
+      description: Keep this current as the work moves. Priority, estimate and dates are in the project fields.
+      value: |
+        | | |
+        |---|---|
+        | **Last updated** | YYYY-MM-DD |
+        | **What is happening now** | |
+        | **Next step** | (who does it, by when) |
+        | **Waiting on a person?** | No / Yes: who, for what, by when |
+        | **Outlook** | (will it finish on time, and why or why not) |
   - type: textarea
     id: outcome
     attributes:
       label: Outcome
-      description: What will be true for users when this Epic ships?
+      description: What will be true for customers or staff when this Epic ships, written as things a non-engineer could check.
+      value: |
+        - [ ]
+        - [ ]
     validations:
       required: true
   - type: textarea
     id: scope
     attributes:
       label: Scope
-      description: The pieces of work included (convert to sub-issues as they are created).
+      description: The pieces of work included, in plain words (convert each to a sub-issue as it is created).
       value: |
-        - [ ] 
-        - [ ] 
+        - [ ]
+        - [ ]
     validations:
       required: true
   - type: textarea
     id: out-of-scope
     attributes:
       label: Out of scope
-      description: What is explicitly not part of this Epic.
+      description: Related things a reader might assume are covered, and where they are tracked instead (link the issue).
   - type: textarea
     id: metrics
     attributes:
       label: Success metrics
-      description: How will we measure success after shipping?
+      description: How we will measure success after shipping. Say what we measure, the target, and for how long.
+  - type: textarea
+    id: people
+    attributes:
+      label: Who needs to be involved
+      description: Decisions needed (from whom, by when) and who should be kept informed.
+  - type: textarea
+    id: technical
+    attributes:
+      label: Technical details
+      description: For engineers; a non-technical reader can stop above this. Systems, services and repositories involved, constraints, links.
