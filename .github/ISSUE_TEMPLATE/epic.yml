@@ -1,6 +1,5 @@
 name: Epic
 description: A body of work that ships as one result; parent of Features, Tasks and Bugs. Write the title as the outcome in plain words, with no prefix.
-title: ""
 type: Epic
 labels: [needs-triage]
 body:
