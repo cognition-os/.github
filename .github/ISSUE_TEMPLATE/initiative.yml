@@ -24,7 +24,7 @@ body:
     id: metrics
     attributes:
       label: Success metrics
-      value: |
+      placeholder: |
         - [ ] 
     validations:
       required: true

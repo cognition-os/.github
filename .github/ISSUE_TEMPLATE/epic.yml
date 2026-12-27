@@ -18,7 +18,7 @@ body:
     attributes:
       label: Scope
       description: The pieces of work included (convert to sub-issues as they are created).
-      value: |
+      placeholder: |
         - [ ] 
         - [ ] 
     validations:
