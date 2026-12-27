@@ -92,3 +92,15 @@ See [`.github/SECURITY.md`](.github/SECURITY.md), the security policy for this a
 ## License / ownership
 
 Proprietary. All rights reserved.
+
+<!-- factory:current-work -->
+
+## Current work
+
+What Moraph Factory's agents are working on in this repository, refreshed automatically (2026-12-27). Each issue holds the detail.
+
+**In progress**
+
+- [Merge train: land the ready pull requests into main of cognition-os/.github](https://github.com/cognition-os/.github/issues/20) (in progress)
+
+<!-- /factory:current-work -->
