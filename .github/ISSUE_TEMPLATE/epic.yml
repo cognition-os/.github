@@ -1,6 +1,6 @@
 name: Epic
-description: A shippable body of work; parent of Features, Tasks and Bugs
-title: "[Epic]: "
+description: A shippable body of work; parent of Features, Tasks and Bugs. Write the title as the outcome in plain words, with no prefix.
+title: ""
 type: Epic
 body:
   - type: markdown
