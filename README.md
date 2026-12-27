@@ -1,12 +1,12 @@
 # cognition.os — GitHub defaults
 
-The default issue templates, pull request template and security policy for every [cognition-os](https://github.com/cognition-os) repository without its own.
+The default issue templates, pull request template, security policy and contributing guide for every [cognition-os](https://github.com/cognition-os) repository without its own.
 
 ## Overview
 
 The special `.github` repository of the [cognition-os](https://github.com/cognition-os) organization. GitHub reads it in one way:
 
-- Files under `.github/` are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template and the security policy.
+- Files under `.github/`, and `CONTRIBUTING.md`, are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template, the security policy and the contributing guide.
 
 The organization has no profile yet (`profile/README.md`), so its GitHub page shows only its repositories.
 
@@ -19,6 +19,7 @@ The organization has no profile yet (`profile/README.md`), so its GitHub page sh
 - Default pull request template (`.github/pull_request_template.md`).
 - An automatic check on every pull request (`.github/workflows/check-issue-templates.yml`): it fails if an issue form or template is broken in a way that would make GitHub drop it from the chooser, such as a repeated dropdown option, a repeated id or key, an unknown field type, or a Markdown template without `name` and `about`.
 - Default security policy (`.github/SECURITY.md`): how to report a vulnerability privately and what to include. GitHub shows it on the Security tab of every repository without its own.
+- Default contributing guide (`CONTRIBUTING.md`): which issue template to use, how to open a pull request, and how to write both in plain English.
 
 ## Tech stack
 
@@ -38,6 +39,7 @@ Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runti
 .github/pull_request_template.md            default pull request template
 .github/scripts/check_issue_templates.py    checks the issue forms and templates
 .github/workflows/check-issue-templates.yml runs that check on every pull request and push to main
+CONTRIBUTING.md                             default contributing guide
 README.md                                   this file
 ```
 
@@ -48,14 +50,14 @@ Prerequisites: write access to `cognition-os/.github` and the GitHub CLI (`gh`) 
 ```sh
 gh repo clone cognition-os/.github
 cd .github
-# edit a file under .github/, then open a pull request
+# edit a file under .github/ or CONTRIBUTING.md, then open a pull request
 ```
 
 There is nothing to install or build. No environment variables or secrets. To run the template check locally (Python 3 with PyYAML): `python3 .github/scripts/check_issue_templates.py`.
 
 ## Deployment
 
-Changes take effect as soon as they reach `main`: the default templates and security policy apply to every repository without its own. This repository must stay **public** for GitHub to use it. A repository with its own `.github/ISSUE_TEMPLATE/` folder, pull request template or `SECURITY.md` uses those instead.
+Changes take effect as soon as they reach `main`: the defaults apply to every repository without its own. This repository must stay **public** for GitHub to use it. A repository with its own `.github/ISSUE_TEMPLATE/` folder, pull request template, `SECURITY.md` or contributing guide uses those instead.
 
 ## Related repositories
 
