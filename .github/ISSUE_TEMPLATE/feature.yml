@@ -1,6 +1,5 @@
 name: Feature request
 description: Something new or better that people should be able to do. Say who it is for, why it matters and how we will know it is done. Write the title as the outcome in plain words, with no prefix.
-title: ""
 type: Feature
 labels: [needs-triage]
 body:
