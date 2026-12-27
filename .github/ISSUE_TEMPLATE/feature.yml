@@ -36,7 +36,7 @@ body:
     attributes:
       label: Why this matters
       description: Who is affected and what it is worth. Use numbers and a time frame.
-      value: |
+      placeholder: |
         - **Who is affected:** which customers, staff or systems, and how many.
         - **What it costs today:** money, time, risk, complaints, lost sales.
         - **What happens if we do nothing:** the consequence, and how soon.
