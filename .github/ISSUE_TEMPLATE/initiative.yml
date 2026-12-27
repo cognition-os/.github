@@ -56,7 +56,7 @@ body:
     attributes:
       label: Success metrics
       description: What we measure, the target, and by when.
-      value: |
+      placeholder: |
         - [ ]
     validations:
       required: true

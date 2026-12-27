@@ -48,7 +48,7 @@ body:
     attributes:
       label: What "done" looks like
       description: Statements a non-engineer could check for themselves.
-      value: |
+      placeholder: |
         - [ ] Outcome 1, written as something observable.
         - [ ] Outcome 2.
         - [ ] How we will confirm it worked after it goes live (what we measure, for how long).
