@@ -1,17 +1,19 @@
 # cognition.os — GitHub defaults
 
-The default issue templates, pull request template, security policy and contributing guide for every [cognition-os](https://github.com/cognition-os) repository without its own.
+The public profile of the [cognition-os](https://github.com/cognition-os) organization, and the default issue templates, pull request template, security policy and contributing guide for every cognition-os repository without its own.
 
 ## Overview
 
-The special `.github` repository of the [cognition-os](https://github.com/cognition-os) organization. GitHub reads it in one way:
+The special `.github` repository of the [cognition-os](https://github.com/cognition-os) organization. GitHub reads it in two ways:
 
+- `profile/README.md` is the organization's **public profile**, shown on [github.com/cognition-os](https://github.com/cognition-os).
 - Files under `.github/`, and `CONTRIBUTING.md`, are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template, the security policy and the contributing guide.
 
-The organization has no profile yet (`profile/README.md`), so its GitHub page shows only its repositories.
+Every statement in the profile has a source, linked in the profile itself: the security contact and policy come from [www.moraph.com/.well-known/security.txt](https://www.moraph.com/.well-known/security.txt). No public page describes cognition.os yet, so the profile does not describe it; add a description only with a public source for it.
 
 ## Features
 
+- Organization profile (`profile/README.md`): where the repositories are, how to report a vulnerability, and where the default templates live.
 - Default issue templates, each setting an organization issue type (Initiative > Epic > Feature / Task / Bug):
   - **Bug** (type Bug), **Work item** and **Decision needed** (type Task): Markdown templates.
   - **Feature request** (type Feature), **Epic** and **Initiative**: issue forms (YAML).
@@ -41,6 +43,7 @@ Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runti
 .github/scripts/check_issue_templates.py    checks the issue forms and templates        local
 .github/workflows/check-issue-templates.yml runs that check on every pull request and push to main   local
 CONTRIBUTING.md                             default contributing guide                  local
+profile/README.md                           organization profile, shown on github.com/cognition-os   local
 README.md                                   this file                                   local
 ```
 
@@ -56,7 +59,7 @@ The central template sync in [moraph-com/factory](https://github.com/moraph-com/
 
 To change any of them, change them in moraph-com/factory: `scripts/org-templates.mjs` and its `.github` copies of these templates. The sync then carries the change here.
 
-These files are local and safe to edit here: `feature.yml`, `epic.yml`, `initiative.yml` (everything except its Target quarter options), `config.yml`, `SECURITY.md`, the template check and its workflow, `CONTRIBUTING.md` and `README.md`.
+These files are local and safe to edit here: `feature.yml`, `epic.yml`, `initiative.yml` (everything except its Target quarter options), `config.yml`, `SECURITY.md`, the template check and its workflow, `CONTRIBUTING.md`, `profile/README.md` and `README.md`.
 
 ## Getting started
 
@@ -65,7 +68,7 @@ Prerequisites: write access to `cognition-os/.github` and the GitHub CLI (`gh`) 
 ```sh
 gh repo clone cognition-os/.github
 cd .github
-# edit a local file under .github/ or CONTRIBUTING.md, then open a pull request
+# edit profile/README.md, CONTRIBUTING.md or a local file under .github/, then open a pull request
 ```
 
 Before you edit, check [Centrally synced files](#centrally-synced-files): `bug.md`, `work-item.md`, `decision-needed.md`, `pull_request_template.md` and the Initiative form's Target quarter list are changed in moraph-com/factory, not here.
@@ -74,7 +77,7 @@ There is nothing to install or build. No environment variables or secrets. To ru
 
 ## Deployment
 
-Changes take effect as soon as they reach `main`: the defaults apply to every repository without its own. This repository must stay **public** for GitHub to use it. A repository with its own `.github/ISSUE_TEMPLATE/` folder, pull request template, `SECURITY.md` or contributing guide uses those instead.
+Changes take effect as soon as they reach `main`: the profile shows on the organization's page and the defaults apply to every repository without its own. This repository must stay **public** for GitHub to use it. A repository with its own `.github/ISSUE_TEMPLATE/` folder, pull request template, `SECURITY.md` or contributing guide uses those instead.
 
 The synced files reach `main` through sync pull requests from moraph-com/factory (most of this repository's history so far is such pull requests). Merging a local edit to one of them does not last: the next sync puts back the central copy.
 
