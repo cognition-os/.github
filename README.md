@@ -17,6 +17,7 @@ The organization has no profile yet (`profile/README.md`), so its GitHub page sh
   - **Feature request** (type Feature), **Epic** and **Initiative**: issue forms (YAML).
 - Issue chooser (`config.yml`): blank issues are allowed; no contact links.
 - Default pull request template (`.github/pull_request_template.md`).
+- An automatic check on every pull request (`.github/workflows/check-issue-templates.yml`): it fails if an issue form or template is broken in a way that would make GitHub drop it from the chooser, such as a repeated dropdown option, a repeated id or key, an unknown field type, or a Markdown template without `name` and `about`.
 
 ## Tech stack
 
@@ -33,6 +34,8 @@ Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runti
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
 .github/pull_request_template.md            default pull request template
+.github/scripts/check_issue_templates.py    checks the issue forms and templates
+.github/workflows/check-issue-templates.yml runs that check on every pull request and push to main
 README.md                                   this file
 ```
 
@@ -46,7 +49,7 @@ cd .github
 # edit a file under .github/, then open a pull request
 ```
 
-There is nothing to install or build. No environment variables or secrets.
+There is nothing to install or build. No environment variables or secrets. To run the template check locally (Python 3 with PyYAML): `python3 .github/scripts/check_issue_templates.py`.
 
 ## Deployment
 
