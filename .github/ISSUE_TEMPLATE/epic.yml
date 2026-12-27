@@ -23,7 +23,7 @@ body:
     attributes:
       label: Why this matters
       description: Who is affected and how many, what it costs today, what happens if we do nothing, and why now.
-      value: |
+      placeholder: |
         - **Who is affected:**
         - **What it costs today:**
         - **What happens if we do nothing:**
