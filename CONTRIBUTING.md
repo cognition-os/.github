@@ -35,7 +35,7 @@ If none fits, open a blank issue. Replace every example in the template with you
 
 Titles and descriptions of issues and pull requests follow **Moraph's writing standard for work records**. That document is internal; these are the points to follow, and the templates are laid out to match:
 
-- **The title says the outcome or the problem** in plain words, in under about 80 characters: "Charge each order only once, even if Pay is clicked repeatedly", not a code name. Where a form starts the title for you (such as `[Epic]:`), keep that and write the rest after it.
+- **The title says the outcome or the problem** in plain words, in under about 80 characters: "Charge each order only once, even if Pay is clicked repeatedly", not a code name. No prefix such as `[Epic]:`: the forms start the title empty.
 - **The summary comes first**, written for a reader who has not seen the code or the conversation: what this is, why it matters and what will be different.
 - **Technical details go last**, under their own heading, so other readers can stop before them.
 - **Define any technical term** the first time you use it.
