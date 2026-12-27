@@ -2,6 +2,7 @@ name: Epic
 description: A body of work that ships as one result; parent of Features, Tasks and Bugs
 title: "[Epic]: "
 type: Epic
+labels: [needs-triage]
 body:
   - type: markdown
     attributes:
