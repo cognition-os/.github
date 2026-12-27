@@ -1,12 +1,12 @@
 # cognition.os — GitHub defaults
 
-The default issue templates and pull request template for every [cognition-os](https://github.com/cognition-os) repository without its own.
+The default issue templates, pull request template and security policy for every [cognition-os](https://github.com/cognition-os) repository without its own.
 
 ## Overview
 
 The special `.github` repository of the [cognition-os](https://github.com/cognition-os) organization. GitHub reads it in one way:
 
-- Files under `.github/` are the **defaults** for every repository in the organization that has no files of its own: issue templates and the pull request template.
+- Files under `.github/` are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template and the security policy.
 
 The organization has no profile yet (`profile/README.md`), so its GitHub page shows only its repositories.
 
@@ -18,6 +18,7 @@ The organization has no profile yet (`profile/README.md`), so its GitHub page sh
 - Issue chooser (`config.yml`): blank issues are allowed; one contact link, "Report a security weakness privately", goes to [trust.moraph.com/vulnerability-reporting](https://trust.moraph.com/vulnerability-reporting).
 - Default pull request template (`.github/pull_request_template.md`).
 - An automatic check on every pull request (`.github/workflows/check-issue-templates.yml`): it fails if an issue form or template is broken in a way that would make GitHub drop it from the chooser, such as a repeated dropdown option, a repeated id or key, an unknown field type, or a Markdown template without `name` and `about`.
+- Default security policy (`.github/SECURITY.md`): how to report a vulnerability privately and what to include. GitHub shows it on the Security tab of every repository without its own.
 
 ## Tech stack
 
@@ -33,6 +34,7 @@ Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runti
 .github/ISSUE_TEMPLATE/feature.yml          Feature request form (type Feature)
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
+.github/SECURITY.md                         default security policy
 .github/pull_request_template.md            default pull request template
 .github/scripts/check_issue_templates.py    checks the issue forms and templates
 .github/workflows/check-issue-templates.yml runs that check on every pull request and push to main
@@ -53,7 +55,7 @@ There is nothing to install or build. No environment variables or secrets. To ru
 
 ## Deployment
 
-Changes take effect as soon as they reach `main`: the default templates apply to every repository without its own. This repository must stay **public** for GitHub to use it. A repository with its own `.github/ISSUE_TEMPLATE/` folder or pull request template uses those instead.
+Changes take effect as soon as they reach `main`: the default templates and security policy apply to every repository without its own. This repository must stay **public** for GitHub to use it. A repository with its own `.github/ISSUE_TEMPLATE/` folder, pull request template or `SECURITY.md` uses those instead.
 
 ## Related repositories
 
@@ -61,7 +63,7 @@ Changes take effect as soon as they reach `main`: the default templates apply to
 
 ## Security
 
-This organization has no security policy of its own yet. Please do not report a vulnerability in a public issue; report it privately to security@moraph.com, as published in [www.moraph.com/.well-known/security.txt](https://www.moraph.com/.well-known/security.txt).
+See [`.github/SECURITY.md`](.github/SECURITY.md), the security policy for this and every cognition-os repository without its own. Please do not report a vulnerability in a public issue; report it privately to security@moraph.com or through [trust.moraph.com/vulnerability-reporting](https://trust.moraph.com/vulnerability-reporting).
 
 ## License / ownership
 
