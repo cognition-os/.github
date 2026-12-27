@@ -1,6 +1,6 @@
 name: Epic
-description: A body of work that ships as one result; parent of Features, Tasks and Bugs
-title: "[Epic]: "
+description: A body of work that ships as one result; parent of Features, Tasks and Bugs. Write the title as the outcome in plain words, with no prefix.
+title: ""
 type: Epic
 labels: [needs-triage]
 body:
@@ -48,7 +48,7 @@ body:
     attributes:
       label: Outcome
       description: What will be true for customers or staff when this Epic ships, written as things a non-engineer could check.
-      value: |
+      placeholder: |
         - [ ]
         - [ ]
     validations:
@@ -58,7 +58,7 @@ body:
     attributes:
       label: Scope
       description: The pieces of work included, in plain words (convert each to a sub-issue as it is created).
-      value: |
+      placeholder: |
         - [ ]
         - [ ]
     validations:

@@ -1,6 +1,6 @@
 name: Initiative
-description: A portfolio-level outcome spanning a quarter or more; parent of Epics
-title: "[Initiative]: "
+description: A portfolio-level outcome spanning a quarter or more; parent of Epics. Write the title as the outcome in plain words, with no prefix.
+title: ""
 type: Initiative
 labels: [needs-triage]
 body:
@@ -56,7 +56,7 @@ body:
     attributes:
       label: Success metrics
       description: What we measure, the target, and by when.
-      value: |
+      placeholder: |
         - [ ]
     validations:
       required: true
