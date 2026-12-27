@@ -15,7 +15,7 @@ The organization has no profile yet (`profile/README.md`), so its GitHub page sh
 - Default issue templates, each setting an organization issue type (Initiative > Epic > Feature / Task / Bug):
   - **Bug** (type Bug), **Work item** and **Decision needed** (type Task): Markdown templates.
   - **Feature request** (type Feature), **Epic** and **Initiative**: issue forms (YAML).
-- Issue chooser (`config.yml`): blank issues are allowed; no contact links.
+- Issue chooser (`config.yml`): blank issues are allowed; one contact link, "Report a security weakness privately", goes to [trust.moraph.com/vulnerability-reporting](https://trust.moraph.com/vulnerability-reporting).
 - Default pull request template (`.github/pull_request_template.md`).
 - An automatic check on every pull request (`.github/workflows/check-issue-templates.yml`): it fails if an issue form or template is broken in a way that would make GitHub drop it from the chooser, such as a repeated dropdown option, a repeated id or key, an unknown field type, or a Markdown template without `name` and `about`.
 
@@ -27,7 +27,7 @@ Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runti
 
 ```
 .github/ISSUE_TEMPLATE/bug.md               Bug template (type Bug)
-.github/ISSUE_TEMPLATE/config.yml           issue chooser: blank issues allowed
+.github/ISSUE_TEMPLATE/config.yml           issue chooser: blank issues allowed, private security reporting link
 .github/ISSUE_TEMPLATE/decision-needed.md   Decision needed template (type Task)
 .github/ISSUE_TEMPLATE/epic.yml             Epic form (type Epic)
 .github/ISSUE_TEMPLATE/feature.yml          Feature request form (type Feature)
