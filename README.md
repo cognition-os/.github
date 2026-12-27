@@ -19,7 +19,7 @@ Every statement in the profile has a source, linked in the profile itself: the s
   - **Feature request** (type Feature), **Epic** and **Initiative**: issue forms (YAML).
 - Issue chooser (`config.yml`): blank issues are allowed; one contact link, "Report a security weakness privately", goes to [trust.moraph.com/vulnerability-reporting](https://trust.moraph.com/vulnerability-reporting).
 - Default pull request template (`.github/pull_request_template.md`).
-- An automatic check on every pull request (`.github/workflows/check-issue-templates.yml`): it fails if an issue form or template is broken in a way that would make GitHub drop it from the chooser, such as a repeated dropdown option, a repeated id or key, an unknown field type, or a Markdown template without `name` and `about`.
+- An automatic check on every pull request (`.github/workflows/check-issue-templates.yml`): it fails if an issue form or template is broken in a way that would make GitHub drop it from the chooser. The forms and `config.yml` are checked with [check-jsonschema](https://github.com/python-jsonschema/check-jsonschema) against the public [SchemaStore](https://www.schemastore.org) schemas, which follow GitHub's documentation (raise the pinned version to take newer ones); a small script then checks what those schemas do not, such as a repeated id or label, a dropdown option called "None", or a Markdown template without `name` and `about`.
 - Default security policy (`.github/SECURITY.md`): how to report a vulnerability privately and what to include. GitHub shows it on the Security tab of every repository without its own.
 - Default contributing guide (`CONTRIBUTING.md`): which issue template to use, how to open a pull request, and how to write both in plain English.
 - Some of these files are written centrally and overwritten by a sync; see [Centrally synced files](#centrally-synced-files).
@@ -40,8 +40,8 @@ Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runti
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)              synced: edit in moraph-com/factory
 .github/SECURITY.md                         default security policy                     local
 .github/pull_request_template.md            default pull request template               synced: edit in moraph-com/factory
-.github/scripts/check_issue_templates.py    checks the issue forms and templates        local
-.github/workflows/check-issue-templates.yml runs that check on every pull request and push to main   local
+.github/scripts/check_issue_templates.py    checks the rules those schemas leave out      local
+.github/workflows/check-issue-templates.yml checks the forms against public schemas of GitHub's rules, then runs that script, on every pull request and push to main   local
 CONTRIBUTING.md                             default contributing guide                  local
 profile/README.md                           organization profile, shown on github.com/cognition-os   local
 README.md                                   this file                                   local
@@ -73,7 +73,14 @@ cd .github
 
 Before you edit, check [Centrally synced files](#centrally-synced-files): `bug.md`, `work-item.md`, `decision-needed.md`, `pull_request_template.md` and the Initiative form's Target quarter list are changed in moraph-com/factory, not here.
 
-There is nothing to install or build. No environment variables or secrets. To run the template check locally (Python 3 with PyYAML): `python3 .github/scripts/check_issue_templates.py`.
+There is nothing to install or build. No environment variables or secrets. To run the template check locally (Python 3), in this order:
+
+```sh
+pip install check-jsonschema==0.40.0
+check-jsonschema --builtin-schema vendor.github-issue-forms .github/ISSUE_TEMPLATE/{epic,feature,initiative}.yml
+check-jsonschema --builtin-schema vendor.github-issue-config .github/ISSUE_TEMPLATE/config.yml
+python3 .github/scripts/check_issue_templates.py
+```
 
 ## Deployment
 

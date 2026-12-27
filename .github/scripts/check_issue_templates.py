@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Check the issue forms and templates in .github/ISSUE_TEMPLATE.
+"""Check the rules for issue forms and templates that the public schemas do not hold.
 
 GitHub drops a broken issue form from the chooser without saying why, for every
-repository in the organization. This script fails (exit 1) on the mistakes that
-cause that, so a pull request shows them before they reach main.
+repository in the organization. The workflow check-issue-templates.yml first
+validates every form and config.yml with check-jsonschema, against SchemaStore's
+schemas of GitHub's rules. This script runs after that, on forms that passed, and
+fails (exit 1) on what the schemas let through. Do not repeat a schema rule here.
 
 Checks:
-  *.yml / *.yaml forms  valid YAML with no repeated keys; top-level name,
-                        description and a non-empty body; every body element of
-                        a known type; ids well-formed and unique; labels present
-                        and unique; dropdown and checkbox options non-empty and
-                        unique.
-  config.yml            valid YAML with no repeated keys; blank_issues_enabled is
-                        true or false when present.
-  *.md templates        front matter present, with name and about.
+  *.yml / *.yaml forms  no text that is only spaces in name, description, a
+                        label, an option or a markdown value; ids and labels
+                        unique; dropdown and checkbox options unique; no
+                        dropdown option "None" (GitHub reserves it); at least
+                        one field that is not markdown.
+  *.md templates        front matter present, valid YAML with no repeated keys,
+                        with name and about. (There is no schema for these.)
+
+Needs ruamel.yaml, which check-jsonschema installs.
 
 Usage: check_issue_templates.py [directory]   (default .github/ISSUE_TEMPLATE)
 """
@@ -21,124 +24,63 @@ import re
 import sys
 from pathlib import Path
 
-import yaml
-
-TYPES = {"markdown", "textarea", "input", "dropdown", "checkboxes"}
-ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
-
-
-class UniqueKeyLoader(yaml.SafeLoader):
-    """A safe loader that refuses a key repeated in one mapping."""
-
-
-def _construct_mapping(loader, node, deep=False):
-    seen = set()
-    for key_node, _ in node.value:
-        key = loader.construct_object(key_node, deep=deep)
-        if key in seen:
-            raise yaml.constructor.ConstructorError(
-                None, None, f"repeated key {key!r}", key_node.start_mark
-            )
-        seen.add(key)
-    return loader.construct_mapping(node, deep=deep)
-
-
-UniqueKeyLoader.add_constructor(
-    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_mapping
-)
+from ruamel.yaml import YAML
+from ruamel.yaml.error import YAMLError
 
 
 def load(text):
-    return yaml.load(text, Loader=UniqueKeyLoader)
+    """Read YAML; a key repeated in one mapping is an error."""
+    return YAML(typ="safe").load(text)
 
 
 def nonempty_str(value):
     return isinstance(value, str) and value.strip() != ""
 
 
-def check_options(where, options, errors, label_key=None):
-    if not isinstance(options, list) or not options:
-        errors.append(f"{where}: options must be a non-empty list")
-        return
+def check_options(where, options, errors):
     seen = set()
     for n, option in enumerate(options, 1):
-        text = option.get(label_key) if label_key and isinstance(option, dict) else option
-        if label_key and not isinstance(option, dict):
-            text = None
-        if text is None or (isinstance(text, str) and not text.strip()):
+        text = option.strip()
+        if not text:
             errors.append(f"{where}: option {n} is empty")
-            continue
-        text = str(text).strip()
-        if text in seen:
+        elif text in seen:
             errors.append(f"{where}: option {text!r} appears more than once")
         seen.add(text)
-        if label_key is None and text.lower() == "none":
-            errors.append(f"{where}: 'None' is reserved by GitHub and cannot be an option")
 
 
 def check_form(path, data, errors):
-    if not isinstance(data, dict):
-        errors.append(f"{path}: the form must be a YAML mapping")
-        return
     for key in ("name", "description"):
-        if not nonempty_str(data.get(key)):
-            errors.append(f"{path}: top-level '{key}' is missing or empty")
-    body = data.get("body")
-    if not isinstance(body, list) or not body:
-        errors.append(f"{path}: top-level 'body' must be a non-empty list")
-        return
+        if not nonempty_str(data[key]):
+            errors.append(f"{path}: top-level '{key}' is empty")
     ids, labels = set(), set()
     has_input = False
-    for n, element in enumerate(body, 1):
-        where = f"{path}: body item {n}"
-        if not isinstance(element, dict):
-            errors.append(f"{where}: must be a mapping")
-            continue
-        kind = element.get("type")
-        if kind not in TYPES:
-            errors.append(f"{where}: type {kind!r} is not one of {', '.join(sorted(TYPES))}")
-            continue
-        where = f"{where} ({kind})"
-        attributes = element.get("attributes")
-        if not isinstance(attributes, dict):
-            errors.append(f"{where}: 'attributes' is missing")
-            continue
+    for n, element in enumerate(data["body"], 1):
+        kind = element["type"]
+        where = f"{path}: body item {n} ({kind})"
+        attributes = element["attributes"]
         if "id" in element:
-            element_id = element["id"]
-            if not isinstance(element_id, str) or not ID_RE.match(element_id):
-                errors.append(f"{where}: id {element_id!r} may use only letters, digits, - and _")
-            elif element_id in ids:
-                errors.append(f"{where}: id {element_id!r} is used more than once")
-            else:
-                ids.add(element_id)
+            if element["id"] in ids:
+                errors.append(f"{where}: id {element['id']!r} is used more than once")
+            ids.add(element["id"])
         if kind == "markdown":
-            if not nonempty_str(attributes.get("value")):
-                errors.append(f"{where}: attributes.value is missing or empty")
+            if not nonempty_str(attributes["value"]):
+                errors.append(f"{where}: attributes.value is empty")
             continue
         has_input = True
-        label = attributes.get("label")
-        if not nonempty_str(label):
-            errors.append(f"{where}: attributes.label is missing or empty")
-        elif label.strip() in labels:
-            errors.append(f"{where}: label {label.strip()!r} is used more than once")
-        else:
-            labels.add(label.strip())
+        label = attributes["label"].strip()
+        if not label:
+            errors.append(f"{where}: attributes.label is empty")
+        elif label in labels:
+            errors.append(f"{where}: label {label!r} is used more than once")
+        labels.add(label)
         if kind == "dropdown":
-            check_options(where, attributes.get("options"), errors)
+            check_options(where, attributes["options"], errors)
+            if any(option.strip().lower() == "none" for option in attributes["options"]):
+                errors.append(f"{where}: 'None' is reserved by GitHub and cannot be an option")
         elif kind == "checkboxes":
-            check_options(where, attributes.get("options"), errors, label_key="label")
+            check_options(where, [option["label"] for option in attributes["options"]], errors)
     if not has_input:
         errors.append(f"{path}: body needs at least one field that is not markdown")
-
-
-def check_config(path, data, errors):
-    if data is None:
-        return
-    if not isinstance(data, dict):
-        errors.append(f"{path}: must be a YAML mapping")
-        return
-    if "blank_issues_enabled" in data and not isinstance(data["blank_issues_enabled"], bool):
-        errors.append(f"{path}: blank_issues_enabled must be true or false")
 
 
 def check_markdown(path, text, errors):
@@ -148,7 +90,7 @@ def check_markdown(path, text, errors):
         return
     try:
         data = load(match.group(1))
-    except yaml.YAMLError as exc:
+    except YAMLError as exc:
         errors.append(f"{path}: front matter is not valid YAML: {exc}")
         return
     if not isinstance(data, dict):
@@ -166,24 +108,20 @@ def main(argv):
         print(f"no files in {folder}")
         return 1
     errors = []
+    checked = 0
     for path in files:
         text = path.read_text(encoding="utf-8")
-        if path.suffix in (".yml", ".yaml"):
-            try:
-                data = load(text)
-            except yaml.YAMLError as exc:
-                errors.append(f"{path}: not valid YAML: {exc}")
-                continue
-            if path.stem == "config":
-                check_config(path, data, errors)
-            else:
-                check_form(path, data, errors)
+        if path.suffix in (".yml", ".yaml") and path.stem != "config":
+            check_form(path, load(text), errors)
         elif path.suffix == ".md":
             check_markdown(path, text, errors)
+        else:
+            continue
+        checked += 1
     for error in errors:
         file, _, message = error.partition(": ")
         print(f"::error file={file}::" + message.replace("\n", "%0A"))
-    print(f"checked {len(files)} files, {len(errors)} problems")
+    print(f"checked {checked} files, {len(errors)} problems")
     return 1 if errors else 0
 
 
