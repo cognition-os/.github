@@ -1,36 +1,80 @@
 name: Feature request
-description: Propose new functionality or an improvement
-title: "[Feature]: "
+description: Something new or better that people should be able to do. Say who it is for, why it matters and how we will know it is done.
+title: ""
 type: Feature
 labels: [needs-triage]
 body:
-  - type: textarea
-    id: problem
+  - type: markdown
     attributes:
-      label: Problem
-      description: What problem are you trying to solve, and for whom?
-      placeholder: As a <user>, I struggle to <goal> because <reason>.
-    validations:
-      required: true
-  - type: textarea
-    id: proposal
-    attributes:
-      label: Proposed solution
-      description: Describe what you would like to happen.
-    validations:
-      required: true
-  - type: textarea
-    id: alternatives
-    attributes:
-      label: Alternatives considered
-      description: Other approaches or workarounds you have considered.
-  - type: textarea
-    id: acceptance
-    attributes:
-      label: Acceptance criteria
-      description: How will we know this is done?
       value: |
-        - [ ] 
-        - [ ] 
+        Write so a business reader understands it cold. Title: the outcome in plain words, under about 80 characters,
+        starting with a verb (Let, Add, Make, Show). No code names or prefixes. Replace every example below; never
+        leave sample text. Never paste passwords, keys, tokens or anyone's personal details.
+        The standard: Moraph's writing standard for work records, section 4.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Two to four sentences. What people will be able to do that they cannot do today, and what will be different when it is finished. No technical terms.
     validations:
       required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Status at a glance
+      description: Keep this current. Status, priority, estimate and dates are in the project fields in the sidebar.
+      value: |
+        | | |
+        |---|---|
+        | **Last updated** | YYYY-MM-DD |
+        | **What is happening now** | One sentence. |
+        | **Next step** | One sentence, with who does it and by when. |
+        | **Waiting on a person?** | No / Yes: who, for what, by when |
+        | **Outlook** | One sentence: will it finish on time, and why or why not. |
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this matters
+      description: Who is affected and what it is worth. Use numbers and a time frame.
+      value: |
+        - **Who is affected:** which customers, staff or systems, and how many.
+        - **What it costs today:** money, time, risk, complaints, lost sales.
+        - **What happens if we do nothing:** the consequence, and how soon.
+        - **Why now:** what made this a priority.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: What "done" looks like
+      description: Statements a non-engineer could check for themselves.
+      value: |
+        - [ ] Outcome 1, written as something observable.
+        - [ ] Outcome 2.
+        - [ ] How we will confirm it worked after it goes live (what we measure, for how long).
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: What is included and what is not
+      value: |
+        **Included:** the specific things this feature will do.
+        **Not included:** related things a reader might assume are covered, and where they are tracked instead (link the issue).
+  - type: textarea
+    id: approach
+    attributes:
+      label: Approach and options considered
+      description: Three to six sentences in plain English on how it could be done and why this way, including any other ways you weighed and why not.
+  - type: textarea
+    id: related
+    attributes:
+      label: Related work
+      value: |
+        - Part of: #epic
+        - Related: #n (one line on how)
+  - type: textarea
+    id: technical
+    attributes:
+      label: Technical details
+      description: For engineers; a non-technical reader can stop above this. Where in the system (files, services, tables), evidence (measurements, links) and technical constraints.
