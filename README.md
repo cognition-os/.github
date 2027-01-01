@@ -82,6 +82,12 @@ check-jsonschema --builtin-schema vendor.github-issue-config .github/ISSUE_TEMPL
 python3 .github/scripts/check_issue_templates.py
 ```
 
+If you change `.github/scripts/check_issue_templates.py`, run its tests too (they need `ruamel.yaml`, which check-jsonschema installs). Each rule has a broken example that must fail it, so a rule that stops working fails CI:
+
+```sh
+python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+```
+
 ## Deployment
 
 Changes take effect as soon as they reach `main`: the profile shows on the organization's page and the defaults apply to every repository without its own. This repository must stay **public** for GitHub to use it. A repository with its own `.github/ISSUE_TEMPLATE/` folder, pull request template, `SECURITY.md` or contributing guide uses those instead.
