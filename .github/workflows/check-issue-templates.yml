@@ -24,5 +24,7 @@ jobs:
           shopt -s nullglob extglob
           check-jsonschema --builtin-schema vendor.github-issue-forms .github/ISSUE_TEMPLATE/!(config).@(yml|yaml)
           check-jsonschema --builtin-schema vendor.github-issue-config .github/ISSUE_TEMPLATE/config.yml
+      - name: Each rule of the check fails on a broken example
+        run: python -m unittest discover -s .github/scripts -p 'test_*.py' -v
       - name: Rules the schemas do not hold
         run: python .github/scripts/check_issue_templates.py .github/ISSUE_TEMPLATE
