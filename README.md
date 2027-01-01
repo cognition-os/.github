@@ -76,7 +76,7 @@ Before you edit, check [Centrally synced files](#centrally-synced-files): `bug.m
 There is nothing to install or build. No environment variables or secrets. To run the template check locally (Python 3), in this order:
 
 ```sh
-pip install check-jsonschema==0.40.0
+pip install -r .github/scripts/requirements.txt
 check-jsonschema --builtin-schema vendor.github-issue-forms .github/ISSUE_TEMPLATE/{epic,feature,initiative}.yml
 check-jsonschema --builtin-schema vendor.github-issue-config .github/ISSUE_TEMPLATE/config.yml
 python3 .github/scripts/check_issue_templates.py
