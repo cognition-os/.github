@@ -1,11 +1,18 @@
 # Proposes newer versions of the actions the workflows pin by commit (actions/checkout and actions/setup-python in
 # check-issue-templates.yml), and their security fixes. Dependabot keeps the commit pin and updates the version comment
 # after it.
+# As the moraph-github standard asks, version updates come once a month, grouped into one pull request for every
+# action; security updates are not grouped or scheduled, so each arrives on its own as soon as it is published.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
     labels:
       - dependencies
