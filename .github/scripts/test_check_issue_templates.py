@@ -29,6 +29,7 @@ REPO = Path(__file__).resolve().parents[2]
 VALID_FORM = """\
 name: Example
 description: An example form.
+type: Feature
 body:
   - type: markdown
     attributes:
@@ -55,6 +56,7 @@ VALID_MARKDOWN = """\
 ---
 name: Bug
 about: Something is broken.
+type: Bug
 ---
 Body text.
 """
@@ -178,12 +180,20 @@ class MarkdownRules(unittest.TestCase):
         self.assertOnly(markdown_errors(text), "front matter must be a YAML mapping")
 
     def test_name_missing(self):
-        text = "---\nabout: Something is broken.\n---\nBody.\n"
+        text = "---\nabout: Something is broken.\ntype: Bug\n---\nBody.\n"
         self.assertOnly(markdown_errors(text), "front matter 'name' is missing or empty")
 
     def test_about_empty(self):
-        text = "---\nname: Bug\nabout: '  '\n---\nBody.\n"
+        text = "---\nname: Bug\nabout: '  '\ntype: Bug\n---\nBody.\n"
         self.assertOnly(markdown_errors(text), "front matter 'about' is missing or empty")
+
+    def test_type_missing(self):
+        text = "---\nname: Bug\nabout: Something is broken.\n---\nBody.\n"
+        self.assertOnly(markdown_errors(text), "'type' is missing")
+
+    def test_type_unknown(self):
+        text = "---\nname: Bug\nabout: Something is broken.\ntype: Fetaure\n---\nBody.\n"
+        self.assertOnly(markdown_errors(text), "is not an issue type of the organization")
 
 
 class Main(unittest.TestCase):
