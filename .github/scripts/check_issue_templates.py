@@ -84,7 +84,8 @@ def check_form(path, data, errors):
 
 
 def check_markdown(path, text, errors):
-    match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
+    text = text.removeprefix("\ufeff")
+    match = re.match(r"^---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", text, re.S)
     if not match:
         errors.append(f"{path}: front matter (between --- lines at the top) is missing")
         return
