@@ -11,6 +11,10 @@ Report it privately to **security@moraph.com**, or through
 [trust.moraph.com/vulnerability-reporting](https://trust.moraph.com/vulnerability-reporting). The same contact is
 published in [www.moraph.com/.well-known/security.txt](https://www.moraph.com/.well-known/security.txt).
 
+You can also report it privately in GitHub: use **Report a vulnerability** on the repository's **Security** tab, where
+private vulnerability reporting is on, as it is for
+[cognition-os/.github](https://github.com/cognition-os/.github/security/advisories/new). Email stays the main contact.
+
 ## What to include
 
 - The repository, and the file, page, endpoint or version affected.
