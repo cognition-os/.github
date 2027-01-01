@@ -1,10 +1,17 @@
 # Proposes newer versions of the actions the workflows pin by commit (actions/checkout and actions/setup-python in
 # check-issue-templates.yml), and their security fixes. Dependabot keeps the commit pin and updates the version comment
-# after it.
+# after it. It also proposes newer versions of check-jsonschema, pinned in .github/scripts/requirements.txt, so newer
+# SchemaStore schemas of GitHub's form rules reach the template check.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+  - package-ecosystem: pip
+    directory: /.github/scripts
     schedule:
       interval: weekly
     labels:

@@ -21,11 +21,13 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - run: pip install check-jsonschema==0.40.0
+      - run: pip install -r .github/scripts/requirements.txt
       - name: Forms and config.yml meet the public schemas of GitHub's rules
         run: |
           shopt -s nullglob extglob
           check-jsonschema --builtin-schema vendor.github-issue-forms .github/ISSUE_TEMPLATE/!(config).@(yml|yaml)
           check-jsonschema --builtin-schema vendor.github-issue-config .github/ISSUE_TEMPLATE/config.yml
+      - name: Each rule of the check fails on a broken example
+        run: python -m unittest discover -s .github/scripts -p 'test_*.py' -v
       - name: Rules the schemas do not hold
         run: python .github/scripts/check_issue_templates.py .github/ISSUE_TEMPLATE

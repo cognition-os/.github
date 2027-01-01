@@ -19,7 +19,7 @@ Every statement in the profile has a source, linked in the profile itself: the s
   - **Feature request** (type Feature), **Epic** and **Initiative**: issue forms (YAML).
 - Issue chooser (`config.yml`): blank issues are allowed; one contact link, "Report a security weakness privately", goes to [trust.moraph.com/vulnerability-reporting](https://trust.moraph.com/vulnerability-reporting).
 - Default pull request template (`.github/pull_request_template.md`).
-- An automatic check on every pull request (`.github/workflows/check-issue-templates.yml`): it fails if an issue form or template is broken in a way that would make GitHub drop it from the chooser. The forms and `config.yml` are checked with [check-jsonschema](https://github.com/python-jsonschema/check-jsonschema) against the public [SchemaStore](https://www.schemastore.org) schemas, which follow GitHub's documentation (raise the pinned version to take newer ones); a small script then checks what those schemas do not, such as a repeated id or label, a dropdown option called "None", or a Markdown template without `name` and `about`.
+- An automatic check on every pull request (`.github/workflows/check-issue-templates.yml`): it fails if an issue form or template is broken in a way that would make GitHub drop it from the chooser. The forms and `config.yml` are checked with [check-jsonschema](https://github.com/python-jsonschema/check-jsonschema) against the public [SchemaStore](https://www.schemastore.org) schemas, which follow GitHub's documentation (raise the pinned version to take newer ones); a small script then checks what those schemas do not, such as a repeated id or label, a dropdown option called "None", a Markdown template without `name` and `about`, or a template whose `type` is missing or is not one of the organization's issue types (the fixed list at the top of the script: Task, Bug, Feature, Initiative, Epic; refresh it with `gh api orgs/cognition-os/issue-types` when a type is added or renamed).
 - Default security policy (`.github/SECURITY.md`): how to report a vulnerability privately and what to include. GitHub shows it on the Security tab of every repository without its own.
 - Default contributing guide (`CONTRIBUTING.md`): which issue template to use, how to open a pull request, and how to write both in plain English.
 - Some of these files are written centrally and overwritten by a sync; see [Centrally synced files](#centrally-synced-files).
@@ -76,10 +76,16 @@ Before you edit, check [Centrally synced files](#centrally-synced-files): `bug.m
 There is nothing to install or build. No environment variables or secrets. To run the template check locally (Python 3), in this order:
 
 ```sh
-pip install check-jsonschema==0.40.0
+pip install -r .github/scripts/requirements.txt
 check-jsonschema --builtin-schema vendor.github-issue-forms .github/ISSUE_TEMPLATE/{epic,feature,initiative}.yml
 check-jsonschema --builtin-schema vendor.github-issue-config .github/ISSUE_TEMPLATE/config.yml
 python3 .github/scripts/check_issue_templates.py
+```
+
+If you change `.github/scripts/check_issue_templates.py`, run its tests too (they need `ruamel.yaml`, which check-jsonschema installs). Each rule has a broken example that must fail it, so a rule that stops working fails CI:
+
+```sh
+python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 ```
 
 ## Deployment
