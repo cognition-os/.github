@@ -41,7 +41,7 @@ Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runti
 .github/SECURITY.md                         default security policy                     local
 .github/pull_request_template.md            default pull request template               synced: edit in moraph-com/factory
 .github/scripts/check_issue_templates.py    checks the rules those schemas leave out      local
-.github/workflows/check-issue-templates.yml checks the forms against public schemas of GitHub's rules, then runs that script, on every pull request and push to main   local
+.github/workflows/check-issue-templates.yml checks the forms against public schemas of GitHub's rules, then runs that script, on every pull request, push to main and weekly   local
 CONTRIBUTING.md                             default contributing guide                  local
 profile/README.md                           organization profile, shown on github.com/cognition-os   local
 README.md                                   this file                                   local
@@ -55,7 +55,7 @@ The central template sync in [moraph-com/factory](https://github.com/moraph-com/
 - `.github/ISSUE_TEMPLATE/work-item.md`
 - `.github/ISSUE_TEMPLATE/decision-needed.md`
 - `.github/pull_request_template.md`
-- the **Target quarter** options in `.github/ISSUE_TEMPLATE/initiative.yml`: rewritten daily by the same script (`--quarters`, run from `machine/reporter/ms-report.sh`) so the list starts at the current quarter.
+- the **Target quarter** options in `.github/ISSUE_TEMPLATE/initiative.yml`: rewritten daily by the same script (`--quarters`, run from `machine/reporter/ms-report.sh`) so the list starts at the current quarter. The template check fails when the list starts before the current quarter (UTC), and runs weekly as well as on pull requests, so a stopped sync shows up as a failed check.
 
 To change any of them, change them in moraph-com/factory: `scripts/org-templates.mjs` and its `.github` copies of these templates. The sync then carries the change here.
 
