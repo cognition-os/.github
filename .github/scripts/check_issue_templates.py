@@ -15,6 +15,10 @@ Checks:
                         one field that is not markdown.
   *.md templates        front matter present, valid YAML with no repeated keys,
                         with name and about. (There is no schema for these.)
+  both                  a type that is one of the organization's issue types
+                        (ISSUE_TYPES below). The schemas accept any text, and
+                        an issue opened from a template with an unknown type
+                        gets no type at all.
 
 Needs ruamel.yaml, which check-jsonschema installs.
 
@@ -26,6 +30,10 @@ from pathlib import Path
 
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
+
+# The organization's issue types. Refresh when a type is added or renamed:
+#   gh api orgs/cognition-os/issue-types --jq '.[].name'
+ISSUE_TYPES = ("Task", "Bug", "Feature", "Initiative", "Epic")
 
 
 def load(text):
@@ -48,7 +56,19 @@ def check_options(where, options, errors):
         seen.add(text)
 
 
+def check_type(path, where, data, errors):
+    value = data.get("type")
+    if not nonempty_str(value):
+        errors.append(f"{path}: {where}'type' is missing; set one of {', '.join(ISSUE_TYPES)}")
+    elif value.strip() not in ISSUE_TYPES:
+        errors.append(
+            f"{path}: {where}type {value!r} is not an issue type of the organization;"
+            f" use one of {', '.join(ISSUE_TYPES)}"
+        )
+
+
 def check_form(path, data, errors):
+    check_type(path, "top-level ", data, errors)
     for key in ("name", "description"):
         if not nonempty_str(data[key]):
             errors.append(f"{path}: top-level '{key}' is empty")
@@ -99,6 +119,7 @@ def check_markdown(path, text, errors):
     for key in ("name", "about"):
         if not nonempty_str(data.get(key)):
             errors.append(f"{path}: front matter '{key}' is missing or empty")
+    check_type(path, "front matter ", data, errors)
 
 
 def main(argv):
