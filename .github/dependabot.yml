@@ -2,17 +2,29 @@
 # check-issue-templates.yml), and their security fixes. Dependabot keeps the commit pin and updates the version comment
 # after it. It also proposes newer versions of check-jsonschema, pinned in .github/scripts/requirements.txt, so newer
 # SchemaStore schemas of GitHub's form rules reach the template check.
+# As the moraph-github standard asks, version updates come once a month, grouped into one pull request per ecosystem;
+# security updates are not grouped or scheduled, so each arrives on its own as soon as it is published.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
     labels:
       - dependencies
   - package-ecosystem: pip
     directory: /.github/scripts
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      pip:
+        applies-to: version-updates
+        patterns:
+          - "*"
     labels:
       - dependencies
