@@ -1,0 +1,3 @@
+# The template check's one dependency (.github/workflows/check-issue-templates.yml, README.md Getting started).
+# Pinned so a run is repeatable; Dependabot (.github/dependabot.yml, pip) proposes newer versions.
+check-jsonschema==0.40.0
