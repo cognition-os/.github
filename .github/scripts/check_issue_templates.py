@@ -12,7 +12,9 @@ Checks:
                         label, an option or a markdown value; ids and labels
                         unique; dropdown and checkbox options unique; no
                         dropdown option "None" (GitHub reserves it); at least
-                        one field that is not markdown.
+                        one field that is not markdown; in a dropdown with
+                        id quarter, the first "YYYY Qn" option is not before
+                        today's quarter (UTC), so a stopped quarter sync fails.
   *.md templates        front matter present, valid YAML with no repeated keys,
                         with name and about. (There is no schema for these.)
   both                  a type that is one of the organization's issue types
@@ -23,9 +25,12 @@ Checks:
 Needs ruamel.yaml, which check-jsonschema installs.
 
 Usage: check_issue_templates.py [directory]   (default .github/ISSUE_TEMPLATE)
+Set CHECK_TODAY=YYYY-MM-DD to check the quarter list as of another day.
 """
+import os
 import re
 import sys
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from ruamel.yaml import YAML
@@ -54,6 +59,36 @@ def check_options(where, options, errors):
         elif text in seen:
             errors.append(f"{where}: option {text!r} appears more than once")
         seen.add(text)
+
+
+QUARTER = re.compile(r"^(\d{4}) Q([1-4])$")
+
+
+def today():
+    value = os.environ.get("CHECK_TODAY")
+    if value:
+        return date.fromisoformat(value)
+    return datetime.now(timezone.utc).date()
+
+
+def check_quarters(where, options, errors):
+    """The first "YYYY Qn" option must not be before today's quarter (UTC)."""
+    for option in options:
+        match = QUARTER.match(option.strip())
+        if match:
+            break
+    else:
+        errors.append(f"{where}: no option of the form 'YYYY Qn'")
+        return
+    now = today()
+    current = (now.year, (now.month - 1) // 3 + 1)
+    first = (int(match.group(1)), int(match.group(2)))
+    if first < current:
+        errors.append(
+            f"{where}: the quarter list starts at {option.strip()!r}, before the current "
+            f"quarter {current[0]} Q{current[1]}; the daily quarter sync from "
+            "moraph-com/factory (scripts/org-templates.mjs --quarters) has stopped"
+        )
 
 
 def check_type(path, where, data, errors):
@@ -97,6 +132,8 @@ def check_form(path, data, errors):
             check_options(where, attributes["options"], errors)
             if any(option.strip().lower() == "none" for option in attributes["options"]):
                 errors.append(f"{where}: 'None' is reserved by GitHub and cannot be an option")
+            if element.get("id") == "quarter":
+                check_quarters(where, attributes["options"], errors)
         elif kind == "checkboxes":
             check_options(where, [option["label"] for option in attributes["options"]], errors)
     if not has_input:
